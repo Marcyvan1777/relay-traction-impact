@@ -1,22 +1,149 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex">
-<title>Relay</title>
-<style>
-  :root { color-scheme: light dark; }
-  body { margin:0; min-height:100vh; display:grid; place-items:center;
-         font:16px/1.6 system-ui, sans-serif; background:#fafafa; color:#333; padding:16px; }
-  @media (prefers-color-scheme: dark) { body { background:#111; color:#ddd; } }
-  main { text-align:center; max-width:32rem; }
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Relay — Group 10 traction and impact evidence for an aivancity peer-tutoring pilot.">
+  <title>Relay — Traction & Impact | Group 10</title>
+  <style>
+    :root{--navy:#26243e;--gold:#a98024;--goldlight:#ecdfbd;--ink:#282640;--muted:#6b6876;--edge:#e6e2e7;--bg:#faf9fb}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 system-ui,-apple-system,Segoe UI,Arial,sans-serif}
+    a{color:#75601a}
+    .wrap{max-width:920px;margin:auto;padding:0 24px}
+    header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:25px 0;border-bottom:1px solid var(--edge)}
+    .wordmark{font-size:22px;letter-spacing:-.6px;font-weight:850;color:var(--navy)}
+    .wordmark span{color:var(--gold)}
+    header a{font-size:13px;font-weight:700;text-decoration:none}
+    .intro{padding:45px 0 24px}
+    .eyebrow{color:#8a7a46;letter-spacing:1.3px;font-weight:800;font-size:11px;text-transform:uppercase}
+    h1{font-size:clamp(36px,5vw,54px);line-height:1.1;letter-spacing:-2px;margin:10px 0 15px;color:var(--navy)}
+    .intro p:last-child{color:var(--muted);max-width:680px;margin-bottom:0}
+    .sectionhead{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:2px solid var(--goldlight);padding-bottom:14px;margin:35px 0 20px}
+    .sectionhead h2{margin:0;font-size:25px}
+    .sectionhead p{font-size:12px;color:var(--muted);max-width:370px;margin:0}
+    .panel{background:#fff;border:1px solid var(--edge);border-radius:8px;padding:25px 28px;margin:15px 0}
+    .paneltitle{display:flex;justify-content:space-between;gap:14px;align-items:baseline;margin-bottom:23px}
+    h3{font-size:18px;margin:0;color:var(--navy)}
+    .paneltitle small,.footnote{font-size:12px;color:var(--muted)}
+    .chart{display:grid;grid-template-columns:42px 1fr;min-height:270px}
+    .ticks{display:flex;flex-direction:column;justify-content:space-between;height:213px;text-align:right;padding-right:12px;color:#888391;font-size:12px}
+    .plot{position:relative;height:270px}
+    .gridline{position:absolute;left:0;right:0;border-top:1px solid #ece8ee}
+    .barset{display:grid;grid-template-columns:1fr 1fr;gap:13%;position:absolute;inset:0 9% 0 9%}
+    .bargroup{display:flex;flex-direction:column;align-items:center;min-width:0}
+    .barzone{width:min(100%,130px);height:213px;display:flex;align-items:flex-end}
+    .bar{width:100%;position:relative;border-radius:4px 4px 0 0}
+    .bar.first{height:25%;background:#74718b}
+    .bar.last{height:85%;background:var(--gold)}
+    .bar b{position:absolute;top:-36px;left:0;right:0;text-align:center;font-size:25px;color:var(--navy)}
+    .barlabel{margin-top:10px;text-align:center;font-size:13px;line-height:1.4;font-weight:750}
+    .barlabel small{display:block;font-weight:400;color:var(--muted);font-size:11px}
+    .footnote{margin:12px 0 0;line-height:1.65}
+    .metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .metric{background:#f4f0e7;border:1px solid #e5dbc7;padding:19px;border-radius:7px}
+    .metric strong{display:block;font-size:35px;line-height:1.1;color:var(--navy)}
+    .metric span{display:block;font-size:12px;color:var(--muted);margin-top:7px}
+    .stack{display:flex;height:22px;overflow:hidden;border-radius:5px;margin:17px 0 14px}
+    .stack>div:nth-child(1){width:17.65%;background:var(--gold)}
+    .stack>div:nth-child(2){width:47.05%;background:#b1a2bf}
+    .stack>div:nth-child(3){width:35.3%;background:#dedce1}
+    .legend{display:flex;gap:21px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+    .legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px}
+    .legend span:nth-child(1) i{background:var(--gold)}
+    .legend span:nth-child(2) i{background:#b1a2bf}
+    .legend span:nth-child(3) i{background:#dedce1}
+    .findings{display:grid;gap:22px}
+    .frow .label{display:flex;justify-content:space-between;gap:12px;font-size:13px;font-weight:650}
+    .frow .label strong{font-size:14px}
+    .track{height:12px;background:#f1edf2;border-radius:3px;overflow:hidden;margin:8px 0 5px}
+    .fill{height:100%;background:var(--gold)}
+    .frow:nth-child(2) .fill{background:#665d8b}
+    .frow:nth-child(3) .fill{background:#a89cc0}
+    .frow small{color:var(--muted)}
+    .impactstatus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+    .week{border:1px dashed #d8d2dd;background:#fcfbfc;border-radius:7px;padding:24px 12px;text-align:center}
+    .week b{display:block;font-size:26px;color:#8a8490}
+    .week strong{display:block;font-size:12px;margin-top:8px}
+    .week small{color:var(--muted);font-size:11px}
+    .next{margin:17px 0 55px;border-left:4px solid var(--gold);padding:18px 24px;background:#f5f0e6}
+    .next strong{display:block;margin-bottom:5px}
+    footer{border-top:1px solid var(--edge);padding:25px 0 45px;font-size:12px;color:var(--muted)}
+    footer a{font-weight:700}
+    @media(max-width:650px){
+      .wrap{padding:0 17px}.intro{padding-top:32px}
+      .sectionhead,.paneltitle{display:block}.sectionhead p,.paneltitle small{display:block;margin-top:7px}
+      .panel{padding:20px 13px}.metrics{gap:6px}.metric{padding:13px 9px}.metric strong{font-size:29px}
+      .barset{gap:7%;inset:0 3% 0 3%}.barlabel{font-size:11px}
+      .impactstatus{gap:7px}.week{padding:17px 5px}
+    }
+  </style>
 </head>
 <body>
-<main>
-  <h1>Relay</h1>
-  <p>Traction &amp; impact dashboard — coming online shortly.</p>
-</main>
+<div class="wrap">
+  <header>
+    <div class="wordmark">relay<span>.</span> <small style="color:#77717e;font-size:12px;font-weight:500">/ Group 10</small></div>
+    <a href="https://aminaaddd.github.io/relay-demo/index.html" target="_blank" rel="noopener noreferrer">Explore the Relay MVP ↗</a>
+  </header>
+  <section class="intro">
+    <div class="eyebrow">aivancity · 23 November 2026</div>
+    <h1>Traction &amp; Impact</h1>
+    <p>Research and early validation of a peer-tutoring service connecting students across years. These graphs distinguish measured survey engagement from future tutoring impact.</p>
+  </section>
+
+  <div class="sectionhead">
+    <h2>01 · Traction</h2><p>Growing interest in the project, based on actual Google Form responses.</p>
+  </div>
+  <section class="panel">
+    <div class="paneltitle"><h3>Survey response growth</h3><small>Two verified checkpoints · November 2026</small></div>
+    <div class="chart" role="img" aria-label="Cumulative survey respondents grew from five in the first checkpoint of 16–17 November to seventeen on 22 November.">
+      <div class="ticks"><span>20</span><span>15</span><span>10</span><span>5</span><span>0</span></div>
+      <div class="plot">
+        <div class="gridline" style="top:0%"></div><div class="gridline" style="top:19.72%"></div><div class="gridline" style="top:39.44%"></div><div class="gridline" style="top:59.17%"></div><div class="gridline" style="top:78.89%"></div>
+        <div class="barset">
+          <div class="bargroup"><div class="barzone"><div class="bar first"><b>5</b></div></div><div class="barlabel">First checkpoint<small>16–17 Nov</small></div></div>
+          <div class="bargroup"><div class="barzone"><div class="bar last"><b>17</b></div></div><div class="barlabel">Latest checkpoint<small>22 Nov</small></div></div>
+        </div>
+      </div>
+    </div>
+    <p class="footnote"><b>From 5 to 17 survey responses.</b> These two measured checkpoints are not a fabricated three-week growth history; the survey launched during 16–22 November.</p>
+  </section>
+  <div class="metrics">
+    <div class="metric"><strong>17</strong><span>Survey respondents</span></div>
+    <div class="metric"><strong>3</strong><span>Students who said yes to tutoring</span></div>
+    <div class="metric"><strong>8</strong><span>Students who said maybe to tutoring</span></div>
+  </div>
+  <section class="panel">
+    <div class="paneltitle"><h3>Willingness to tutor</h3><small>Question 14 · 17 responses</small></div>
+    <div class="stack" role="img" aria-label="Three yes, eight maybe, six no"></div>
+    <div class="legend"><span><i></i>3 Yes</span><span><i></i>8 Maybe</span><span><i></i>6 No</span></div>
+    <p class="footnote">Survey intentions, not confirmed tutor registrations.</p>
+  </section>
+
+  <div class="sectionhead">
+    <h2>02 · Impact</h2><p>We have learned what students need. Completed tutoring sessions still need to be evaluated.</p>
+  </div>
+  <section class="panel">
+    <div class="paneltitle"><h3>What we learned from students</h3><small>Survey findings, not completed-session outcomes</small></div>
+    <div class="findings">
+      <div class="frow"><div class="label"><span>Value ratings from previously helped students</span><strong>80%</strong></div><div class="track"><div class="fill" style="width:80%"></div></div><small>12 of 15 respondents</small></div>
+      <div class="frow"><div class="label"><span>Prefer quick chat questions</span><strong>69.2%</strong></div><div class="track"><div class="fill" style="width:69.2%"></div></div><small>9 of 13 respondents</small></div>
+      <div class="frow"><div class="label"><span>Don't know anyone in the year above</span><strong>50%</strong></div><div class="track"><div class="fill" style="width:50%"></div></div><small>8 of 16 respondents</small></div>
+    </div>
+    <p class="footnote">These insights informed Relay's course-based matching, quick chat and tutor-rating features.</p>
+  </section>
+  <section class="panel">
+    <div class="paneltitle"><h3>Verified students helped across three weeks</h3><small>Not yet tracked</small></div>
+    <div class="impactstatus" role="img" aria-label="No verified counts of people helped in any of the three project weeks">
+      <div class="week"><b>N/A</b><strong>Week 1</strong><small>2–8 Nov</small></div>
+      <div class="week"><b>N/A</b><strong>Week 2</strong><small>9–15 Nov</small></div>
+      <div class="week"><b>N/A</b><strong>Week 3</strong><small>16–22 Nov</small></div>
+    </div>
+    <p class="footnote">We have built an interactive MVP and conducted research, but have not documented completed tutoring sessions attributable to Relay. These are unmeasured, not zero.</p>
+  </section>
+  <div class="next"><strong>Next goal · 3 real tutoring sessions</strong>Match learners and tutors, run three actual sessions and collect feedback about whether each student's problem was resolved. This is a target, not yet an achievement.</div>
+  <footer><p><b>Source:</b> Group 10 Google Forms screenshots, 16–22 Nov 2026. Question denominators vary (13–17). Small, nonrepresentative sample; no personal data published.</p><p><a href="https://aminaaddd.github.io/relay-demo/index.html">Interactive Relay prototype ↗</a></p></footer>
+</div>
 </body>
 </html>

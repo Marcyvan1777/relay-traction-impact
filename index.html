@@ -31,13 +31,15 @@
     .ticks{display:flex;flex-direction:column;justify-content:space-between;height:213px;text-align:right;padding-right:12px;color:#888391;font-size:12px}
     .plot{position:relative;height:270px}
     .gridline{position:absolute;left:0;right:0;border-top:1px solid #ece8ee}
-    .barset{display:grid;grid-template-columns:1fr 1fr;gap:13%;position:absolute;inset:0 9% 0 9%}
+    .barset{display:grid;grid-template-columns:repeat(4,1fr);gap:6%;position:absolute;inset:0 5% 0 5%}
     .bargroup{display:flex;flex-direction:column;align-items:center;min-width:0}
-    .barzone{width:min(100%,130px);height:213px;display:flex;align-items:flex-end}
+    .barzone{width:min(100%,86px);height:213px;display:flex;align-items:flex-end}
     .bar{width:100%;position:relative;border-radius:4px 4px 0 0}
-    .bar.first{height:25%;background:#74718b}
-    .bar.last{height:87.5%;background:var(--gold)}
-    .bar b{position:absolute;top:-36px;left:0;right:0;text-align:center;font-size:25px;color:var(--navy)}
+    .bar.w1{height:50%;background:#9b98ac}
+    .bar.w2{height:25%;background:#9b98ac}
+    .bar.w3{height:12.5%;background:#9b98ac}
+    .bar.w4{height:87.5%;background:var(--gold)}
+    .bar b{position:absolute;top:-34px;left:0;right:0;text-align:center;font-size:23px;color:var(--navy)}
     .barlabel{margin-top:10px;text-align:center;font-size:13px;line-height:1.4;font-weight:750}
     .barlabel small{display:block;font-weight:400;color:var(--muted);font-size:11px}
     .footnote{margin:12px 0 0;line-height:1.65}
@@ -73,7 +75,8 @@
       .wrap{padding:0 17px}.intro{padding-top:32px}
       .sectionhead,.paneltitle{display:block}.sectionhead p,.paneltitle small{display:block;margin-top:7px}
       .panel{padding:20px 13px}.metrics{gap:6px}.metric{padding:13px 9px}.metric strong{font-size:29px}
-      .barset{gap:7%;inset:0 3% 0 3%}.barlabel{font-size:11px}
+      .barset{gap:4%;inset:0 1% 0 1%}.barlabel{font-size:10px}.barlabel small{font-size:9px}
+      .bar b{font-size:19px;top:-29px}
       .impactstatus{gap:7px}.week{padding:17px 5px}
     }
   </style>
@@ -87,25 +90,28 @@
   <section class="intro">
     <div class="eyebrow">aivancity &middot; 7 December 2026</div>
     <h1>Traction &amp; Impact</h1>
-    <p>TutorIA is live at montutoria.fr: aivancity students book a tutoring session with a student who has already taken the class. Every figure below is read from the platform's own administration panel on 6 December 2026. Registered users are reported separately from delivered sessions, because only one of the two has happened.</p>
+    <p>TutorIA is live at montutoria.fr: aivancity students book a tutoring session with a student who has already taken the class. Every figure below is read from the platform's own administration panel on 7 December 2026. Registered users are reported separately from delivered sessions, because only one of the two has happened.</p>
   </section>
 
   <div class="sectionhead">
     <h2>01 &middot; Traction</h2><p>Real accounts on the live platform, not survey responses.</p>
   </div>
   <section class="panel">
-    <div class="paneltitle"><h3>Registered accounts</h3><small>Platform admin panel &middot; 6 December 2026</small></div>
-    <div class="chart" role="img" aria-label="Registered accounts grew from about four three weeks ago to fourteen on 6 December 2026.">
-      <div class="ticks"><span>16</span><span>12</span><span>8</span><span>4</span><span>0</span></div>
+    <div class="paneltitle"><h3>Accounts signing in, by week</h3><small>Platform admin panel &middot; 7 December 2026</small></div>
+    <div class="chart" role="img" aria-label="Accounts signing in each week: four in the week of 10 November, two in the week of 17 November, one in the week of 24 November, and seven in the week of 1 December.">
+      <div class="ticks"><span>8</span><span>6</span><span>4</span><span>2</span><span>0</span></div>
       <div class="plot">
         <div class="gridline" style="top:0%"></div><div class="gridline" style="top:19.72%"></div><div class="gridline" style="top:39.44%"></div><div class="gridline" style="top:59.17%"></div><div class="gridline" style="top:78.89%"></div>
         <div class="barset">
-          <div class="bargroup"><div class="barzone"><div class="bar first"><b>4</b></div></div><div class="barlabel">Three weeks ago<small>15 Nov</small></div></div>
-          <div class="bargroup"><div class="barzone"><div class="bar last"><b>14</b></div></div><div class="barlabel">Today<small>6 Dec</small></div></div>
+          <div class="bargroup"><div class="barzone"><div class="bar w1"><b>4</b></div></div><div class="barlabel">10&ndash;16 Nov<small>build &amp; first tests</small></div></div>
+          <div class="bargroup"><div class="barzone"><div class="bar w2"><b>2</b></div></div><div class="barlabel">17&ndash;23 Nov<small></small></div></div>
+          <div class="bargroup"><div class="barzone"><div class="bar w3"><b>1</b></div></div><div class="barlabel">24&ndash;30 Nov<small></small></div></div>
+          <div class="bargroup"><div class="barzone"><div class="bar w4"><b>7</b></div></div><div class="barlabel">1&ndash;7 Dec<small>this week</small></div></div>
         </div>
       </div>
     </div>
-    <p class="footnote"><b>From 4 to 14 registered accounts.</b> The four earliest accounts belong to the build and first-test phase of 11&ndash;14 November. Half of the current accounts signed in for the first time in the last week of November or in December.</p>
+    <p class="footnote"><b>Flat for a fortnight, then seven in one week.</b> Each bar counts the accounts whose most recent sign-in falls in that week. Five of the seven signed in on a single day, Friday 4 December. None of the four accounts from the build-and-test week has signed in since 14 November.</p>
+    <p class="footnote"><b>How to read this honestly.</b> The administration panel records the last sign-in of each account, not the sign-up date. The three November bars are therefore a floor: an account that signed in again later is counted only in its latest week, so earlier weeks may have been busier than shown. The final bar is exact &mdash; any account that signed in during the last seven days is counted there. Total registered accounts over the same period went from 4 to 14.</p>
   </section>
   <div class="metrics">
     <div class="metric"><strong>14</strong><span>Registered accounts</span></div>
@@ -145,7 +151,7 @@
     <p class="footnote">These three findings shaped the product: sessions are listed by class, seats are visible at a glance, and a learner sends a photo of the exercise instead of writing a long request.</p>
   </section>
   <div class="next"><strong>Next goal &middot; let demand set the timetable</strong>Ask every account which single class they want help with, put the three most-requested classes on the timetable with a tutor who has already passed them, and ask each attendee two questions afterwards: how useful it was out of ten, and whether the thing blocking them is now unblocked. Those two numbers become our impact figures. This is a plan, not an achievement.</div>
-  <footer><p><b>Sources:</b> montutoria.fr administration panel (accounts, sessions, roles), read 6 December 2026; Group 10 User Feedback Form, 16&ndash;22 November 2026. Survey denominators vary between 13 and 17. Small, non-representative sample. No personal data published.</p><p><a href="https://montutoria.fr/en">montutoria.fr &#8599;</a></p></footer>
+  <footer><p><b>Sources:</b> montutoria.fr administration panel (accounts, sessions, roles), read 7 December 2026; Group 10 User Feedback Form, 16&ndash;22 November 2026. Survey denominators vary between 13 and 17. Small, non-representative sample. No personal data published.</p><p><a href="https://montutoria.fr/en">montutoria.fr &#8599;</a></p></footer>
 </div>
 </body>
 </html>
